@@ -6,5 +6,6 @@
   "site": "https://git.teletypegames.org/demos/phaser-demo",
   "repo": "https://git.teletypegames.org/demos/phaser-demo",
   "license": "MIT",
+  "category": "game",
   "version": "1.0.1"
 }
