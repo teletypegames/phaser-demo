@@ -12,7 +12,7 @@ WEB_DIR    = $(DIST_DIR)/web
 OUTPUT_ZIP = $(PROJECT)-$(VERSION).html.zip
 
 PHASER_JS_URL  = https://cdn.jsdelivr.net/npm/phaser@$(PHASER_VERSION)/dist/phaser.min.js
-INDEX_HTML_URL = https://git.teletypegames.org/tools/phaser-tools/raw/branch/master/web/index.html
+INDEX_HTML_URL = https://git.teletypegames.org/build/phaser-tools/raw/branch/master/web/index.html
 
 all: build
 
