@@ -25,13 +25,13 @@ class DemoScene extends Phaser.Scene {
 		const totalW = MESSAGE.length * CHAR_W;
 		const startX = (SCREEN_W - totalW) / 2 + CHAR_W / 2;
 
-		this.letters = MESSAGE.split('').map((ch, i) => {
+		this.letters = MESSAGE.split('').map((ch, index) => {
 			const style = { fontFamily: 'monospace', fontSize: '48px', fontStyle: 'bold' };
 
-			const shadow = this.add.text(startX + i * CHAR_W + 4, SCREEN_H / 2 + 4, ch, style)
+			const shadow = this.add.text(startX + index * CHAR_W + 4, SCREEN_H / 2 + 4, ch, style)
 				.setOrigin(0.5).setColor('#000000').setAlpha(0.7);
-			const text = this.add.text(startX + i * CHAR_W, SCREEN_H / 2, ch, style)
-				.setOrigin(0.5).setColor(PALETTE[i % PALETTE.length]);
+			const text = this.add.text(startX + index * CHAR_W, SCREEN_H / 2, ch, style)
+				.setOrigin(0.5).setColor(PALETTE[index % PALETTE.length]);
 
 			return { shadow, text };
 		});
@@ -42,12 +42,12 @@ class DemoScene extends Phaser.Scene {
 	 * @param {number} time the time since the game started, in milliseconds
 	 */
 	update(time) {
-		const t = time / 400;
-		this.letters.forEach(({ shadow, text }, i) => {
-			const y = SCREEN_H / 2 + Math.sin(t + i * 0.4) * WAVE_AMPLITUDE;
+		const phase = time / 400;
+		this.letters.forEach(({ shadow, text }, index) => {
+			const y = SCREEN_H / 2 + Math.sin(phase + index * 0.4) * WAVE_AMPLITUDE;
 			text.y = y;
 			shadow.y = y + 4;
-			text.setColor(PALETTE[(i + Math.floor(t * 2)) % PALETTE.length]);
+			text.setColor(PALETTE[(index + Math.floor(phase * 2)) % PALETTE.length]);
 		});
 	}
 }
