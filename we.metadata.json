@@ -1,6 +1,5 @@
 {
   "name": "phaserdemo",
-  "product": "c64-demo",
   "title": "Phaser Demo",
   "author": "Teletype Games",
   "desc": "It's a simple demo program in Phaser",
